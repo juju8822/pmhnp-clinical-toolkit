@@ -18,3 +18,18 @@ assert.deepEqual(values(timing('once daily','Adderall XR')),['09:00']);
 assert.deepEqual(values(timing('','Unknown medicine')),['09:00']);assert.deepEqual(values(timing('once daily at bedtime','Mirtazapine')),['21:00']);const row=timing('once daily');const instruction=row.querySelector('[id^=directions-]');instruction.value='at bedtime';instruction.dispatchEvent(new timingDOM.window.Event('input'));instruction.dispatchEvent(new timingDOM.window.Event('change'));assert.equal([...td.querySelectorAll('#rows details')].at(-1).querySelector('input[type=time]').value,'21:00');assert(td.getElementById('print').disabled);assert(html.includes('CURRENT DOSE'));assert(html.includes('.strength.current{background:var(--med-color);color:white!important'));timingDOM.window.close();console.log('Timing: explicit clocks, named periods, AM defaults, intervals, PRN, variable schedules and manual editing passed');
 
 const snapDOM=new JSDOM(html,{runScripts:'dangerously'}),sd=snapDOM.window.document;sd.getElementById('example').click();const snap=sd.querySelector('#schedule input[type=range]');assert.equal(snap.min,'0');assert.equal(snap.max,'5');assert.equal(snap.step,'1');assert.match(sd.querySelector('.schedule-clock').textContent,/08:00/,'Preserve off-preset prescription');const expected=['06:00','09:00','12:00','15:00','18:00','21:00'];for(let i=0;i<6;i++){snap.value=i;snap.dispatchEvent(new snapDOM.window.Event('input'));assert.match(sd.querySelector('.schedule-clock').textContent,new RegExp(expected[i]));assert.equal(sd.querySelector('#schedule input[type=range]'),snap);assert.equal(sd.querySelector('#editor input[type=range]').value,String(i));assert(sd.getElementById('print').disabled)}assert.match(sd.querySelector('.schedule-axis').textContent,/6 am9 amnoon3 pm6 pmbedtime/);assert.equal(sd.querySelector('.print-marker').style.left,'100%');snapDOM.window.close();console.log('Six-stop slider, synchronized editor, prescription preservation and print position checks passed');
+{
+ const {window:v}=new JSDOM(html,{runScripts:'dangerously'}),doc=v.document;
+ const paste=text=>{doc.querySelector('#import-text').value=text;doc.querySelector('#import').click()};
+ paste('1. Sertraline 50 mg at 09:00 for depression; Escitalopram 10 mg at 18:00 for anxiety, Buspirone 5 mg twice daily for anxiety\r• Unknown 3 mg PRN for sleep');
+ assert.equal(doc.querySelectorAll('#cards article').length,4);
+ assert.equal(doc.querySelectorAll('#schedule .schedule-row').length,4);
+ assert.match(doc.querySelector('#cards article').textContent,/Nausea/i);
+ paste(JSON.stringify([{name:'Sertraline',dose:'100 mg',instructions:'daily',purpose:'depression',dailyMg:100,lowerMg:50,upperMg:200}]));
+ const card=[...doc.querySelectorAll('#cards article')].at(-1);
+ assert.match(card.textContent,/Your dose: 100 mg\/day/);
+ assert.equal(Math.round(parseFloat(card.querySelector('.dose-scale-marker').style.left)),33);
+ assert.match(card.textContent,/Upper: 200 mg\/day/);
+ v.close();
+ console.log('Pasted list separators, four schedules, side effects and dose scale passed');
+}
