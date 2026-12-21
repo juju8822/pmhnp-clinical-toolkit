@@ -2,7 +2,7 @@ const {JSDOM}=require('jsdom');const fs=require('fs'),assert=require('assert');c
 
 const timingDOM=new JSDOM(html,{runScripts:'dangerously'}),td=timingDOM.window.document;
 function timing(instructions,name='Sertraline'){td.getElementById('import-text').value=JSON.stringify([{name,dose:'50 mg',purpose:'Test',instructions}]);td.getElementById('import').click();return td.querySelector('#schedule')}
-function values(row){return [...row.querySelectorAll('input[type=time]')].map(n=>n.value)}
+function values(row){return [...row.querySelectorAll('.schedule-clock')].map(n=>n.textContent.split(' · ').at(-1))}
 assert.deepEqual(values(timing('once daily')),['09:00']);
 assert.deepEqual(values(timing('once daily at bedtime')),['21:00']);
 assert.deepEqual(values(timing('once daily at 8 pm')),['20:00']);
@@ -26,7 +26,7 @@ const slider2=rows[0].querySelector('input[type=range]');
 assert.equal(slider2.max,'23');assert.equal(slider2.step,'1');
 for(const [value,time] of [[0,'00:00'],[8,'08:00'],[23,'23:00']]){
  slider2.value=value;slider2.dispatchEvent(new checkDOM.window.Event('input'));
- assert(rows[0].textContent.includes(time));assert.equal(sd.querySelector('#schedule input[type=time]').value,time);
+ assert(rows[0].textContent.includes(time));assert.equal(sd.querySelector('#schedule input[type=time]'),null);assert.equal(rows[0].querySelectorAll('.print-time-guides i').length,5);
  assert(rows[0].textContent.includes('Optional timing, not scheduled doses.'));
 }
 assert.equal(Math.round(parseFloat(sd.querySelector('.print-marker').style.left)),96);
