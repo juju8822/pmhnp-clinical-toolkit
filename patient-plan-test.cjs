@@ -56,3 +56,15 @@ checkDOM.window.close();console.log('Hourly timing and four PRN frequencies pass
  assert.match(rows[3].textContent,/Dose 4 of 4/);
  v.close();
 }
+{
+ const {window:v}=new JSDOM(html,{runScripts:'dangerously'}),d=v.document;
+ d.querySelector('#import-text').value='Lexapro 10mg QAM';
+ d.querySelector('#import').click();
+ const row=d.querySelector('.available-strengths');
+ assert.deepEqual([...row.children].map(x=>x.textContent),['5 mg','10 mg','20 mg']);
+ assert.equal(row.querySelector('.current').textContent,'10 mg');
+ const dose=[...d.querySelectorAll('#editor label')].find(x=>x.textContent.includes('Prescribed dose (including units)')).querySelector('input');
+ dose.value='15 mg';dose.dispatchEvent(new v.Event('input'));
+ assert.equal(d.querySelector('.available-strengths .current'),null);
+ v.close();
+}
