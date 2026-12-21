@@ -41,11 +41,10 @@ checkDOM.window.close();console.log('Hourly timing and four PRN frequencies pass
  assert.match(doc.querySelector('#cards article').textContent,/Nausea/i);
  paste(JSON.stringify([{name:'Sertraline',dose:'100 mg',instructions:'daily',purpose:'depression',dailyMg:100,lowerMg:50,upperMg:200}]));
  const card=[...doc.querySelectorAll('#cards article')].at(-1);
- assert.match(card.textContent,/Your dose: 100 mg\/day/);
- assert.equal(Math.round(parseFloat(card.querySelector('.dose-scale-marker').style.left)),33);
- assert.match(card.textContent,/Upper: 200 mg\/day/);
+ assert.equal(card.querySelector('.dose').textContent,'100 mg');
+ assert.doesNotMatch(card.textContent,/Your daily dose/);
  v.close();
- console.log('Pasted list separators, four schedules, side effects and dose scale passed');
+ console.log('Pasted list separators, four schedules, side effects and current-dose display passed');
 }
 {
  const {window:v}=new JSDOM(html,{runScripts:'dangerously'}),d=v.document;
