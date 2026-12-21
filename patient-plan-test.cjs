@@ -68,3 +68,17 @@ checkDOM.window.close();console.log('Hourly timing and four PRN frequencies pass
  assert.equal(d.querySelector('.available-strengths .current'),null);
  v.close();
 }
+{
+ const {window:v}=new JSDOM(html,{runScripts:'dangerously'}),d=v.document;
+ const click=id=>d.getElementById(id).click();
+ d.querySelector('#import-text').value='Example A 10 mg daily for test\nExample B 5 mg twice daily';
+ click('import');click('review-all');
+ assert.equal(d.querySelectorAll('[id^=confirm-]:checked').length,1);
+ assert.match(d.querySelector('#review-all-feedback').textContent,/Example B: treatment purpose/);
+ assert(d.querySelector('#print').disabled);
+ const field=[...d.querySelectorAll('#editor label')].filter(x=>x.textContent==='Treatment purpose').at(-1).querySelector('input');
+ field.value='Test';field.dispatchEvent(new v.Event('input'));click('review-all');
+ assert.equal(d.querySelectorAll('[id^=confirm-]:checked').length,2);
+ assert(!d.querySelector('#print').disabled);
+ v.close();
+}
