@@ -83,17 +83,17 @@ body>header>.eyebrow{font-size:clamp(17px,2.5vw,23px);font-weight:800;line-heigh
 #brian-button:focus-visible{outline:2px solid #075e52;outline-offset:3px}
 #brian-trail{position:relative;overflow:hidden;pointer-events:none;--brian-height:clamp(68px,12vw,122px);--brian-width:calc(var(--brian-height) * .544);height:calc(var(--brian-height) + 8px)}
 #brian-walker{position:absolute;bottom:2px;left:calc(100% - var(--brian-width));width:var(--brian-width)}
-#toolkit-mascot{display:block;width:100%;height:auto;overflow:visible}
+#toolkit-mascot{display:block;width:100%;height:auto;overflow:visible;transform:scaleX(-1)}
 #brian-trail:not([hidden]) #brian-walker{animation:brian-cross 5.04s linear both}
 #brian-trail:not([hidden]) .brian-torso{animation:brian-bob .28s ease-in-out 18}
 #brian-trail:not([hidden]) .brian-shoe{animation:brian-stride .56s ease-in-out 9}
-#brian-trail:not([hidden]) .brian-shoe-back{animation-direction:reverse}
+#brian-trail:not([hidden]) .brian-shoe-back{animation-delay:-.28s}
 #brian-trail:not([hidden]) .brian-arm{animation:brian-arm-swing .56s ease-in-out 9;transform-origin:70% 52%}
-#brian-trail:not([hidden]) .brian-arm-back{animation-direction:reverse;transform-origin:11% 65%}
-@keyframes brian-cross{from{left:calc(100% - var(--brian-width))}to{left:0}}
-@keyframes brian-bob{50%{transform:translateY(-1.4%)}}
-@keyframes brian-stride{0%,100%{transform:translateX(4%)}25%{transform:translate(-1%,-1.7%)}50%{transform:translateX(-4%)}}
-@keyframes brian-arm-swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+#brian-trail:not([hidden]) .brian-arm-back{animation-delay:-.28s;transform-origin:11% 65%}
+@keyframes brian-cross{from{left:0}to{left:calc(100% - var(--brian-width))}}
+@keyframes brian-bob{50%{transform:translateY(-.7%)}}
+@keyframes brian-stride{0%,100%{transform:translateX(2%)}25%{transform:translateY(-1%)}50%{transform:translateX(-2%)}75%{transform:translateY(0)}}
+@keyframes brian-arm-swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){#brian-trail:not([hidden]) #brian-walker,#brian-trail[id]:not([hidden]) svg g[class]{animation:none}}
 @media print{#brian-button,#brian-trail{display:none!important}}
 </style></head><body><header><button type="button" id="brian-button" aria-label="Show Brian" title="Show Brian"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14a4.5 4.5 0 0 0 8 0M9 9h.01M15 9h.01"/></svg></button><div class="eyebrow">PMHNP clinical toolkit</div><h1>Clinical Review</h1><div id="brian-trail" hidden aria-hidden="true"><div id="brian-walker"><svg id="toolkit-mascot" viewBox="0 0 100 184" aria-hidden="true">
