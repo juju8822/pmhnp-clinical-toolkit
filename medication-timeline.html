@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psychiatric Medication Timeline | PMHNP Clinical Toolkit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff8ec;color:#214039;font:16px/1.5 system-ui,sans-serif}header,main{max-width:1260px;margin:auto;padding:1.25rem clamp(1rem,4vw,3rem)}header{background:linear-gradient(110deg,#d7f7e5,#ffe3b3);border-bottom:4px solid #ef8023}h1,h2,p{margin-top:0}h1{margin:.5rem 0;font-size:clamp(1.7rem,5vw,3rem)}a{color:#075849}button:focus-visible,a:focus-visible,.scroll:focus-visible{outline:3px solid #16493c;outline-offset:3px}.legend{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem}.swatch{display:inline-block;width:12px;height:12px;border:2px solid #175f50;border-radius:50%;margin-right:.3rem;background:#175f50}.swatch.generic{background:white}.scroll{overflow:auto;background:white;border:1px solid #b8d2c1;border-radius:15px}.chart{min-width:1040px;padding:12px 18px;--gutter:10rem}.axis,.row{display:grid;grid-template-columns:var(--gutter) 1fr;align-items:center}.ruler,.track{position:relative;margin-inline:1.6rem}.ruler{height:36px}.year{position:absolute;transform:translateX(-50%);font-size:.86rem;font-weight:700}.row{border-top:1px solid #e6eee8;min-height:68px}.row[data-active=true]{background:#f1f9f4}.name{font:inherit;font-weight:750;background:none;border:0;color:#163b32;text-align:left;cursor:pointer;padding:.55rem}.name small{display:block;font-weight:500;color:#495b55}.track{height:66px}.track svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.dot{position:absolute;top:50%;transform:translate(-50%,-50%);border:2px solid var(--ink);background:var(--ink);border-radius:50%;width:17px;height:17px;padding:0;cursor:pointer}.dot.generic{background:white}.dot::after{content:"";position:absolute;inset:-6px}.facts{background:#e9f8ee;border:1px solid #a8cfb8;border-left:6px solid #1c775e;border-radius:12px;padding:1rem;margin:0 0 1rem;min-height:146px}.facts h2{margin-bottom:.25rem;font-size:1.25rem}.facts p{margin-bottom:.35rem}.dates{font-weight:650}.links{display:flex;gap:.8rem;flex-wrap:wrap}.hint{font-size:.9rem;color:#475d56}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media print{.scroll{overflow:visible}.chart{min-width:0;--gutter:7rem}.hint{display:none}}
+</style></head>
+<body><header><a href="index.html">← Back to PMHNP Clinical Toolkit</a><h1>Psychiatric Medication Timeline</h1><p>From brand to generic: a look at selected U.S. medication milestones.</p></header>
+<main><div class="legend"><span><i class="swatch"></i>Original brand approval</span><span><i class="swatch generic"></i>First documented generic milestone</span></div>
+<p class="hint">Hover, tap, or focus a medication or dot for its dates and story. Scroll sideways on smaller screens.</p>
+<section class="facts" id="facts" aria-label="Medication fact card"><h2 id="fact-title"></h2><p id="fact-dates" class="dates"></p><p id="fact-story"></p><div id="fact-links" class="links"></div></section>
+<div class="scroll" tabindex="0" role="region" aria-label="Horizontal medication timeline"><div class="chart" id="chart"></div></div>
+<p class="hint">This is a selected collection, not a complete history. Dates apply to the listed oral formulation. FDA approval and commercial launch are different milestones; a launch is labeled where that is the date documented by the source. <a href="https://www.fda.gov/drugs/drug-approvals-and-databases/about-drugsfda">About Drugs@FDA</a></p></main>
+<script>
+const antidepressants='https://www.health.mil/Reference-Center/Meeting-References/2005/12/16/BAP-Handout-December-16-2005#page=3';
+const meds=[
+ ['Prozac','fluoxetine','Capsules','1987-12-29','2001-08-02','Generic FDA approval','Two manufacturers received approvals on the same day: Geneva for the 10 mg strength and Barr for the 20 mg strength.',antidepressants,'https://www.accessdata.fda.gov/drugsatfda_docs/anda/2002/75465_Fluoxetine_Approv.pdf#page=3','#136959'],
+ ['Zoloft','sertraline','Tablets','1991-12-30','2006-06-30','Generic FDA approval','The FDA announced the first generic tablets and an oral liquid concentrate on the same day.',antidepressants,'https://oklahoma.gov/content/dam/ok/en/okhca/docs/about/boards-and-committees/dur/2006/DUR_200607.pdf#page=53','#b6531d'],
+ ['Lexapro','escitalopram','Tablets','2002-08-14','2012-03-14','Documented generic launch','Teva announced that it began selling its generic tablets with a 180-day period of marketing exclusivity.',antidepressants,'https://www.sec.gov/Archives/edgar/data/818686/000130901412000197/exhibit1.htm','#94508c'],
+ ['Abilify','aripiprazole','Tablets','2002-11-15','2015-04-28','Generic FDA approval','The original indication was schizophrenia. The FDA later added use alongside antidepressants for major depressive disorder in 2007. Four manufacturers received the first generic approvals.','https://www.fda.gov/media/107289/download#page=4','https://www.managedhealthcareexecutive.com/view/fda-approves-first-generic-abilify','#87501c'],
+ ['Vyvanse','lisdexamfetamine','Capsules','2007-02-23','2023-08-25','Generic FDA approval','The original approval covered ADHD in children ages 6–12. Lisdexamfetamine is a prodrug: red blood cells convert it to active dextroamphetamine.','https://www.fda.gov/files/drugs/published/208510-Vyvanse-clinical-prea.pdf#page=6','https://www.fda.gov/drugs/drug-and-biologic-approval-and-ind-activity-reports/2023-first-generic-drug-approvals','#3d589d'],
+ ['Latuda','lurasidone','Tablets','2010-10-28','2019-01-03','Generic FDA approval','Initially approved for adult schizophrenia, Latuda later gained an indication for depressive episodes associated with bipolar I disorder.','https://www.fda.gov/media/133816/download#page=1','https://www.fda.gov/media/124011/download#page=7','#417320']
+];
+const get=id=>document.getElementById(id);
+const from=Date.parse('1985-01-01'),to=Date.parse('2025-01-01');
+const pos=date=>100*(Date.parse(date)-from)/(to-from);
+const format=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+const fmt=date=>format.format(new Date(date));
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+const rows=[];
+function select(i){
+ const [brand,generic,form,start,end,milestone,story,brandSource,genericSource]=meds[i];
+ rows.forEach((row,j)=>row.dataset.active=String(i===j));
+ get('fact-title').textContent=brand+' ('+generic+') · '+form;
+ get('fact-dates').textContent='Brand FDA approval: '+fmt(start)+' · '+milestone+': '+fmt(end);
+ get('fact-story').textContent=story;
+ get('fact-links').replaceChildren(...[['Brand source',brandSource],['Generic source',genericSource]].map(([name,url])=>{const a=el('a','',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}));
+}
+const axis=el('div','axis'),ruler=el('div','ruler');
+axis.append(el('strong','', 'Medication'),ruler);get('chart').append(axis);
+for(let y=1985;y<=2025;y+=5){const label=el('span','year',String(y));label.style.left=pos(y+'-01-01')+'%';ruler.append(label)}
+meds.forEach(([brand,generic,form,start,end,milestone,,,,ink],i)=>{
+ const row=el('div','row'),name=el('button','name',brand),track=el('div','track');
+ name.type='button';name.append(el('small','',generic));row.style.setProperty('--ink',ink);
+ const a=pos(start),b=pos(end),svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(svg.namespaceURI,'path');
+ svg.setAttribute('viewBox','0 0 100 66');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+ path.setAttribute('d',`M ${a},33 C ${a+(b-a)*.2},4 ${b-(b-a)*.2},4 ${b},33`);
+ path.setAttribute('stroke',ink);path.setAttribute('stroke-width','3');path.setAttribute('vector-effect','non-scaling-stroke');path.setAttribute('fill','none');svg.append(path);track.append(svg);
+ const buttons=[name];
+ for(const [x,date,label,cls] of [[a,start,'Brand FDA approval','dot'],[b,end,milestone,'dot generic']]){
+  const dot=el('button',cls);dot.type='button';dot.style.left=x+'%';dot.setAttribute('aria-label',brand+' — '+label+': '+fmt(date));dot.title=dot.getAttribute('aria-label');track.append(dot);buttons.push(dot);
+ }
+ for(const button of buttons){button.setAttribute('aria-controls','facts');for(const event of ['pointerenter','focus','click'])button.addEventListener(event,()=>select(i))}
+ row.append(name,track);rows.push(row);get('chart').append(row);
+});select(0);
+</script></body></html>
