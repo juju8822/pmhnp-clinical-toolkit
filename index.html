@@ -96,6 +96,17 @@ body>header>.eyebrow{font-size:clamp(17px,2.5vw,23px);font-weight:800;line-heigh
 @keyframes brian-arm-swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){#brian-trail:not([hidden]) #brian-walker,#brian-trail[id]:not([hidden]) svg g[class]{animation:none}}
 @media print{#brian-button,#brian-trail{display:none!important}}
+
+.topic-sidebar #tab-diagnoses{--topic-fill:#a7efc8;--topic-edge:#197451}
+.topic-sidebar #tab-medications{--topic-fill:#ffc489;--topic-edge:#a44b10}
+.topic-sidebar #tab-patient-plan{--topic-fill:#a8eaff;--topic-edge:#216383}
+.topic-sidebar #tab-supplements{--topic-fill:#ffeb8a;--topic-edge:#806411}
+.topic-sidebar #tab-therapies{--topic-fill:#dfccff;--topic-edge:#6e4698}
+.topic-sidebar #tab-education{--topic-fill:#ffbed8;--topic-edge:#a53b66}
+.topic-sidebar .topic-tabs button,.topic-sidebar .topic-tabs button[aria-selected=true]{background:var(--topic-fill);color:#23332d;border:1px solid var(--topic-edge);border-inline-start:5px solid var(--topic-edge);border-radius:10px;box-shadow:0 2px 3px #23332d16}
+.topic-sidebar .topic-tabs button:hover,.topic-sidebar .topic-tabs button[aria-selected=true]:hover{filter:brightness(.95)}
+.topic-sidebar .topic-tabs button[aria-selected=true]{box-shadow:inset 0 0 0 2px var(--topic-edge),0 2px 3px #23332d16}
+.topic-sidebar .topic-tabs button:focus-visible{outline:2px solid #23332d;outline-offset:2px}
 </style></head><body><header><button type="button" id="brian-button" aria-label="Show Brian" title="Show Brian"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14a4.5 4.5 0 0 0 8 0M9 9h.01M15 9h.01"/></svg></button><div class="eyebrow">PMHNP clinical toolkit</div><h1>Clinical Review</h1><div id="brian-trail" hidden aria-hidden="true"><div id="brian-walker"><svg id="toolkit-mascot" viewBox="0 0 100 184" aria-hidden="true">
 <defs>
 <image id="brian-art" href="toolkit-mascot.webp" width="100" height="184"/>
@@ -111,7 +122,7 @@ body>header>.eyebrow{font-size:clamp(17px,2.5vw,23px);font-weight:800;line-heigh
 <g class="brian-arm brian-arm-back"><use href="#brian-art" clip-path="url(#brian-arm-back-clip)"/></g>
 <use href="#brian-art" clip-path="url(#brian-body-clip)"/>
 <g class="brian-arm"><use href="#brian-art" clip-path="url(#brian-arm-clip)"/></g>
-</g></svg></div></div></header><div class="app-layout"><aside class="topic-sidebar"><h2>Clinical topics</h2><nav class="topic-tabs" role="tablist" aria-label="Clinical topics" aria-orientation="vertical">
+</g></svg></div></div></header><div class="app-layout"><aside class="topic-sidebar"><nav class="topic-tabs" role="tablist" aria-label="Clinical topics" aria-orientation="vertical">
 <button id="tab-diagnoses" role="tab" aria-controls="diagnoses" aria-selected="true" tabindex="0" onclick="showTab('diagnoses')">Diagnoses</button>
 <button id="tab-medications" role="tab" aria-controls="medications" aria-selected="false" tabindex="-1" onclick="showTab('medications')">Medications</button>
 <button id="tab-patient-plan" role="tab" aria-controls="patient-plan" aria-selected="false" tabindex="-1" onclick="showTab('patient-plan')">Patient Medication Plan</button>
